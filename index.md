@@ -1,6 +1,6 @@
 # LabelLevel Privacy Policy
 
-**Effective date:** 9 November 2026
+**Effective date:** 8 December 2026
 
 **Applies to:** the LabelLevel Android app (`com.hemantky.labellevel`), currently in closed testing
 
@@ -14,6 +14,7 @@ LabelLevel is an early test version. This policy describes what the app does tod
 - The conditions and allergies you select, and your diet preference if you choose one (vegetarian, eggetarian, non-vegetarian, Jain or vegan), are saved on your phone, with a copy on our server under a random ID that the app creates. They are used only to flag ingredients for you.
 - A medical report you choose to read is read on your phone and never uploaded. Test results you save from it stay on your phone only.
 - Your scan history (the diary) and your water count and target are saved on your phone only, so they are still there when you reopen the app. They are not kept on our server.
+- Water reminders are off unless you turn them on. They are scheduled on your phone, and nothing about them is sent anywhere.
 - Barcode lookups and swap searches go from your phone to Open Food Facts, a public food database. Your health profile is never sent to it.
 - If you use the assistant, your question goes to Anthropic with whichever of your profile, recent scans and logs, scan details and report values you leave switched on. Your conditions and allergies are named only while the profile is switched on. With it off, scan details say what each product contains, not which of your conditions or allergies it was flagged for. Report values are off unless you switch them on, and go only while that switch is on.
 - Label photos (and, if you take one, a photo of the nutrition table) go from your phone to our server and on to Anthropic, whose AI reads the printed ingredient list and nutrition table. Only the photo is sent, not your profile or ID. Our server does not keep the photo, and Anthropic deletes it within 30 days unless it is flagged under its usage policy. Cooked dishes are never photographed: you type the dish's name.
@@ -126,7 +127,9 @@ The app uses the camera to scan barcodes and take label photos. It asks for came
 - Payment details. Subscriptions are not available yet and no purchase can be made. The app contains RevenueCat's payment library for later, but it is not started, so it sends nothing.
 - Usage analytics or crash reports
 
-The app does not send notifications.
+## Notifications
+
+The only notifications LabelLevel sends are optional water reminders. They are off until you turn them on in the Hydration screen, and the app asks for permission to send notifications only then. You choose how often they come (every 1, 2 or 3 hours) and your waking hours, and they stop for the day once you reach your water target. The reminders are scheduled on your phone by its own notification system, and your reminder settings are saved on your phone. Nothing about them is sent to our server or to anyone else. To stop them, turn the switch off, or turn off notifications for LabelLevel in your phone's settings.
 
 ## Who else is involved
 
@@ -141,7 +144,7 @@ We do not sell your data or share it with anyone else.
 - Data travels between the app and our server over an encrypted connection (HTTPS).
 - The server keeps two things about you on disk: your health profile (conditions, allergies and diet preference), and how many assistant questions your random ID has asked this day and month. It also keeps a list of ingredient names and their AI-written notes, and a list of dish names and their AI-estimated typical ingredients, neither of which is linked to anyone. The profile is stored under your random ID in a file on the server; it is not additionally encrypted on the server. We keep it until you remove your selections in the app or ask us to delete it.
 - When a label photo has been read, the text that came back (product name, brand, serving size, ingredient list, allergen line, "may contain" allergens and nutrition table, never the photo) is held in our server's memory so it can be reused for the same product. It is filed under the product's name and brand, not under your ID, and it is cleared whenever the server restarts.
-- The things saved on your phone between sessions are your health profile, any test results you saved from a report, and the random ID (all in the phone's secure storage); your scan history and your water count and target (in the app's own private storage, which other apps cannot read but which is not separately encrypted); and a temporary copy of a label photo in the app's own cache if you take one. Scan history entries include which of your selected conditions or allergies each product was flagged for, the nutrition figures, whether you ate it, and the amount you logged. The daily totals and the weekly sugars chart are worked out on your phone from those entries.
+- The things saved on your phone between sessions are your health profile, any test results you saved from a report, and the random ID (all in the phone's secure storage); your scan history, your water count and target, and your water reminder settings (in the app's own private storage, which other apps cannot read but which is not separately encrypted); and a temporary copy of a label photo in the app's own cache if you take one. Scan history entries include which of your selected conditions or allergies each product was flagged for, the nutrition figures, whether you ate it, and the amount you logged. The daily totals and the weekly sugars chart are worked out on your phone from those entries.
 
 ## Deleting your data
 
@@ -155,7 +158,7 @@ To have the server record itself deleted, email hyhemant155@gmail.com and includ
 
 ## Children
 
-LabelLevel is not intended for children under 13.
+LabelLevel is not intended for anyone under 18.
 
 ## Not medical advice
 
