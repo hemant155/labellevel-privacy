@@ -1,12 +1,12 @@
 # LabelLevel Privacy Policy
 
-**Effective date:** 8 December 2026
+**Effective date:** 11 December 2026
 
-**Applies to:** the LabelLevel Android app (`com.hemantky.labellevel`), currently in closed testing
+**Applies to:** the LabelLevel Android app (`com.hemantky.labellevel`)
 
 **Who is responsible:** Hemant K Y, an individual developer. Contact: hyhemant155@gmail.com
 
-LabelLevel is an early test version. This policy describes what the app does today, including the parts that are unfinished. It will be updated as features are switched on.
+LabelLevel is in early access: there are no paid plans yet, and everyone gets the same usage limits free. This policy describes what the app does today. It will be updated when that changes.
 
 ## The short version
 
@@ -28,7 +28,7 @@ LabelLevel is an early test version. This policy describes what the app does tod
 
 During setup you can select health conditions and allergies from a list. The app uses these selections to flag ingredients in the products you scan. That matching happens on your phone.
 
-Your selections are saved in your phone's secure storage, so they are still there the next time you open the app. A copy is also stored on our server. Since there are no accounts, the app creates a random ID the first time you open it and keeps it in your phone's secure storage. The app sends that ID with every request it makes to our server. The server copy is stored under that ID and nobody else's app can read it. The ID is random: it is not built from your name, your phone, or anything else about you, and it is not an advertising ID. You can see it as "App ID" at the bottom of the profile screen.
+Your selections are saved in your phone's secure storage, so they are still there the next time you open the app. A copy is also stored on our server. Since there are no accounts, the app creates a random ID the first time you open it and keeps it in your phone's secure storage. The app sends that ID with every request it makes to our server. From version 1.1.1 it also sends the app's version number (for example "1.1.1"), so the server knows which messages that version can show; it says nothing about you. The server copy is stored under that ID and nobody else's app can read it. The ID is random: it is not built from your name, your phone, or anything else about you, and it is not an advertising ID. You can see it as "App ID" at the bottom of the profile screen.
 
 You can change your selections at any time from the profile button on the Home screen. Removing one removes it from your phone and from the server copy.
 
@@ -79,6 +79,10 @@ Checking each product against your conditions and allergies happens on your phon
 When you take a photo of a label, the app sends the photo to our server, and our server sends it to Anthropic's API. Anthropic's AI reads what is printed (the product name, brand, serving size, ingredient list, the allergen line such as "Contains: milk, soy", any "may contain" statement and the nutrition table) and sends it back as text. If the photo doesn't show the nutrition table, you can take a second photo of just the table; it is sent and kept the same way. Only the photo goes to Anthropic, with a fixed instruction to read the label. Your health profile, your random ID and your scan history are not sent with it. Checking the ingredients against your conditions and allergies happens on your phone afterwards, the same as for a barcode scan.
 
 Our server does not store the photo. It holds it in memory only while the request is being handled.
+
+Our server does keep what was read from the label (the product name, brand, ingredients, allergen and "may contain" lines and nutrition figures), filed under the product's brand and name, so that the next person who photographs the same product gets it without a new reading. It is not linked to you or to your ID, and it is cleared whenever the server restarts.
+
+To limit use, the server counts how many label photos and nutrition-table photos each random ID sends per day and per month, and keeps only those counts.
 
 Anthropic automatically deletes the photo and its reply within 30 days. The exception is a request that Anthropic's automated safety systems flag as breaking its usage policy: that may be kept for up to 2 years, and longer where the law requires. Anthropic's privacy policy is at https://www.anthropic.com/legal/privacy.
 
@@ -142,7 +146,7 @@ We do not sell your data or share it with anyone else.
 ## Storage and security
 
 - Data travels between the app and our server over an encrypted connection (HTTPS).
-- The server keeps two things about you on disk: your health profile (conditions, allergies and diet preference), and how many assistant questions your random ID has asked this day and month. It also keeps a list of ingredient names and their AI-written notes, and a list of dish names and their AI-estimated typical ingredients, neither of which is linked to anyone. The profile is stored under your random ID in a file on the server; it is not additionally encrypted on the server. We keep it until you remove your selections in the app or ask us to delete it.
+- The server keeps two things about you on disk: your health profile (conditions, allergies and diet preference), and how many assistant questions your random ID has asked, and how many label and nutrition-table photos it has sent, this day and month (and label photos in total). It also keeps a list of ingredient names and their AI-written notes, and a list of dish names and their AI-estimated typical ingredients, neither of which is linked to anyone. The profile is stored under your random ID in a file on the server; it is not additionally encrypted on the server. We keep it until you remove your selections in the app or ask us to delete it.
 - When a label photo has been read, the text that came back (product name, brand, serving size, ingredient list, allergen line, "may contain" allergens and nutrition table, never the photo) is held in our server's memory so it can be reused for the same product. It is filed under the product's name and brand, not under your ID, and it is cleared whenever the server restarts.
 - The things saved on your phone between sessions are your health profile, any test results you saved from a report, and the random ID (all in the phone's secure storage); your scan history, your water count and target, and your water reminder settings (in the app's own private storage, which other apps cannot read but which is not separately encrypted); and a temporary copy of a label photo in the app's own cache if you take one. Scan history entries include which of your selected conditions or allergies each product was flagged for, the nutrition figures, whether you ate it, and the amount you logged. The daily totals and the weekly sugars chart are worked out on your phone from those entries.
 
