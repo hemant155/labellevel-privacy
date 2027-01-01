@@ -1,6 +1,6 @@
 # LabelLevel Privacy Policy
 
-**Effective date:** 11 December 2026
+**Effective date:** 1 January 2027
 
 **Applies to:** the LabelLevel Android app (`com.hemantky.labellevel`)
 
@@ -20,7 +20,7 @@ LabelLevel is in early access: there are no paid plans yet, and everyone gets th
 - Label photos (and, if you take one, a photo of the nutrition table) go from your phone to our server and on to Anthropic, whose AI reads the printed ingredient list and nutrition table. Only the photo is sent, not your profile or ID. Our server does not keep the photo, and Anthropic deletes it within 30 days unless it is flagged under its usage policy. Cooked dishes are never photographed: you type the dish's name.
 - If you type a dish the app's own list doesn't have, the dish name alone goes to our server and on to Anthropic, whose AI lists what the dish usually contains. Nothing about you is sent with it.
 - After a scan, each ingredient gets a short plain-English note. Most come from a list built into the app. For an ingredient the list doesn't cover, its name alone goes to our server and on to Anthropic to write a note, which is marked "AI-written". Nothing about you is sent with it.
-- There are no ads, no analytics, and no third-party trackers in the app.
+- There are no ads and no third-party analytics or trackers in the app. Our own server keeps simple daily activity counts under your random ID, for up to 30 days, to see whether the app is being used (see "Activity counts").
 
 ## What the app handles
 
@@ -56,11 +56,11 @@ Every scan result you see is saved to your history as scanned. Marking it as eat
 
 Each time a scan is saved or changed, the app sends the entry to our server: the product or dish name and brand, the ingredient list, the verdict, which ingredients were flagged and which of your conditions or allergies each flag was raised for, the nutrition figures (from Open Food Facts for a barcode scan, or from the nutrition table you confirmed for a label photo), whether and when you said you ate it, and the amount, if you chose one. For a cooked dish it also includes the ingredients you ticked and the portion size. The server does not store any of it. Your scan history is saved on your phone only and stays there until you remove a scan from it, clear the app's data or uninstall.
 
-When you start a scan or ask the assistant a question, the app also tells our server which kind it is (barcode, label photo or assistant question), and asks it what your plan allows. These requests carry nothing else, and the server does not store them.
+When you start a scan or ask the assistant a question, the app also tells our server which kind it is (barcode, label photo or assistant question), and asks it what your plan allows. These requests carry nothing else. The server does not store them, but it does record that the app was active that day (see "Activity counts").
 
 ### Water tracking
 
-Your glass count and daily target are saved on your phone only. The count resets at the start of each day. When you log a glass, the app sends a request with no content to our server, which ignores it.
+Your glass count and daily target are saved on your phone only. The count resets at the start of each day. Logging a glass sends nothing to our server. Your count goes to it only with an assistant question, while "Scans and logs" is switched on (see "Assistant"). The exception is versions up to 1.1.2, which also send our server a request each time you log a glass. It does not contain your count or target, and the server does not store it, though it can mark the app as active that day (see "Activity counts"). Later versions do not send it.
 
 ### Barcode scans
 
@@ -76,7 +76,7 @@ Checking each product against your conditions and allergies happens on your phon
 
 ### Label photos
 
-When you take a photo of a label, the app sends the photo to our server, and our server sends it to Anthropic's API. Anthropic's AI reads what is printed (the product name, brand, serving size, ingredient list, the allergen line such as "Contains: milk, soy", any "may contain" statement and the nutrition table) and sends it back as text. If the photo doesn't show the nutrition table, you can take a second photo of just the table; it is sent and kept the same way. Only the photo goes to Anthropic, with a fixed instruction to read the label. Your health profile, your random ID and your scan history are not sent with it. Checking the ingredients against your conditions and allergies happens on your phone afterwards, the same as for a barcode scan.
+When you take a photo of a label, or choose one from your gallery, the app sends the photo to our server, and our server sends it to Anthropic's API. Anthropic's AI reads what is printed (the product name, brand, serving size, ingredient list, the allergen line such as "Contains: milk, soy", any "may contain" statement and the nutrition table) and sends it back as text. If the photo doesn't show the nutrition table, you can take a second photo of just the table; it is sent and kept the same way. Only the photo goes to Anthropic, with a fixed instruction to read the label. Your health profile, your random ID and your scan history are not sent with it. Checking the ingredients against your conditions and allergies happens on your phone afterwards, the same as for a barcode scan.
 
 Our server does not store the photo. It holds it in memory only while the request is being handled.
 
@@ -118,9 +118,17 @@ Your random ID is not sent to Anthropic. Anything you type is sent as you typed 
 
 Our server does not store your questions, the information sent with them, or the replies. To limit use, it counts how many questions each random ID asks per day and per month, and keeps only those counts.
 
+### Activity counts
+
+To see whether the app is being used and which features people use, our server keeps a small activity record under your random ID. It holds the first and last day the app contacted our server and, for each day it did, how many label photos, nutrition-table photos, assistant questions and dish estimates were requested. Days are in UTC.
+
+It does not include what you photographed, asked or typed, your conditions or allergies, your barcode scans, your diary, your water count or your IP address. We do not share it with anyone or use it for advertising.
+
+Each day's counts are deleted after 30 days. If the app does not contact our server for 30 days, the whole record is deleted.
+
 ### Camera
 
-The app uses the camera to scan barcodes and take label photos. It asks for camera permission the first time you open the Scan screen, and the camera is not used until you allow it. If you say no, the rest of the app still works. Barcode detection happens on your phone. The app does not access your photo library, and it does not record video or audio. When you read a medical report, you choose one file through your phone's file picker, which gives the app that file only.
+The app uses the camera to scan barcodes and take label photos. It asks for camera permission the first time you open the Scan screen, and the camera is not used until you allow it. If you say no, the rest of the app still works. Barcode detection happens on your phone. If you choose a label photo from your gallery instead, you pick one photo in your phone's own photo picker, which gives the app that photo only: the app has no access to the rest of your photo library and asks for no storage permission. It does not record video or audio. When you read a medical report, you choose one file through your phone's file picker, which gives the app that file only.
 
 ## What we do not collect
 
@@ -129,26 +137,26 @@ The app uses the camera to scan barcodes and take label photos. It asks for came
 - Contacts or your photo library, or any file other than a report you choose to read (which stays on your phone and is deleted after reading)
 - Advertising ID, or any identifier taken from your device. The only ID is the random one described above.
 - Payment details. Subscriptions are not available yet and no purchase can be made. The app contains RevenueCat's payment library for later, but it is not started, so it sends nothing.
-- Usage analytics or crash reports
+- Crash reports, or usage analytics beyond the daily activity counts described above
 
 ## Notifications
 
-The only notifications LabelLevel sends are optional water reminders. They are off until you turn them on in the Hydration screen, and the app asks for permission to send notifications only then. You choose how often they come (every 1, 2 or 3 hours) and your waking hours, and they stop for the day once you reach your water target. The reminders are scheduled on your phone by its own notification system, and your reminder settings are saved on your phone. Nothing about them is sent to our server or to anyone else. To stop them, turn the switch off, or turn off notifications for LabelLevel in your phone's settings.
+The only notifications LabelLevel sends are optional water reminders. They are off until you turn them on in the Hydration screen, and the app asks for permission to send notifications only then. You choose how often they come (every 1, 2 or 3 hours) and your waking hours, and they stop for the day once you reach your water target. Each reminder shows how many glasses you have logged today, and its "+1 glass" button logs a glass on your phone without opening the app, the same as adding it in the app. The reminders are scheduled on your phone by its own notification system, and your reminder settings are saved on your phone. Nothing about them is sent to our server or to anyone else. To stop them, turn the switch off, or turn off notifications for LabelLevel in your phone's settings.
 
 ## Who else is involved
 
 - **Open Food Facts** receives barcode numbers and, when you look for swaps, a food category and your country, as described above.
 - **Railway** hosts our server. Like any hosting provider, it handles the network requests the app makes, which includes your IP address and, when you take a label photo, the photo on its way to Anthropic.
-- **Anthropic** receives the label and nutrition-table photos you take, your assistant questions with the information you leave switched on (including your saved report values, only while that switch is on), the names of ingredients the app has no note for, and the names of dishes its list doesn't have, as described above.
+- **Anthropic** receives the label and nutrition-table photos you take or choose, your assistant questions with the information you leave switched on (including your saved report values, only while that switch is on), the names of ingredients the app has no note for, and the names of dishes its list doesn't have, as described above.
 
 We do not sell your data or share it with anyone else.
 
 ## Storage and security
 
 - Data travels between the app and our server over an encrypted connection (HTTPS).
-- The server keeps two things about you on disk: your health profile (conditions, allergies and diet preference), and how many assistant questions your random ID has asked, and how many label and nutrition-table photos it has sent, this day and month (and label photos in total). It also keeps a list of ingredient names and their AI-written notes, and a list of dish names and their AI-estimated typical ingredients, neither of which is linked to anyone. The profile is stored under your random ID in a file on the server; it is not additionally encrypted on the server. We keep it until you remove your selections in the app or ask us to delete it.
+- The server keeps three things about you on disk: your health profile (conditions, allergies and diet preference); your activity record (see "Activity counts"); and how many assistant questions your random ID has asked, and how many label and nutrition-table photos it has sent, this day and month (and label photos in total). It also keeps a list of ingredient names and their AI-written notes, and a list of dish names and their AI-estimated typical ingredients, neither of which is linked to anyone. The profile is stored under your random ID in a file on the server; it is not additionally encrypted on the server. We keep the profile until you remove your selections in the app or ask us to delete it.
 - When a label photo has been read, the text that came back (product name, brand, serving size, ingredient list, allergen line, "may contain" allergens and nutrition table, never the photo) is held in our server's memory so it can be reused for the same product. It is filed under the product's name and brand, not under your ID, and it is cleared whenever the server restarts.
-- The things saved on your phone between sessions are your health profile, any test results you saved from a report, and the random ID (all in the phone's secure storage); your scan history, your water count and target, and your water reminder settings (in the app's own private storage, which other apps cannot read but which is not separately encrypted); and a temporary copy of a label photo in the app's own cache if you take one. Scan history entries include which of your selected conditions or allergies each product was flagged for, the nutrition figures, whether you ate it, and the amount you logged. The daily totals and the weekly sugars chart are worked out on your phone from those entries.
+- The things saved on your phone between sessions are your health profile, any test results you saved from a report, and the random ID (all in the phone's secure storage); your scan history, your water count and target, and your water reminder settings (in the app's own private storage, which other apps cannot read but which is not separately encrypted); and a temporary copy of a label photo in the app's own cache if you take or choose one. Scan history entries include which of your selected conditions or allergies each product was flagged for, the nutrition figures, whether you ate it, and the amount you logged. The daily totals and the weekly sugars chart are worked out on your phone from those entries.
 
 ## Deleting your data
 
@@ -156,7 +164,7 @@ Your scan history and water tracking stay on your phone until you remove them. C
 
 To remove a single scan, open it and tap "Remove from history", or press and hold it in Recent scans on the Home screen or in the Diary. The app asks you to confirm first. The entry is deleted from your phone, and if you had marked it as eaten, it no longer counts towards that day's totals or the weekly sugars chart. Our server keeps no scan history, so there is nothing to remove there.
 
-You can empty your profile yourself: open it from the Home screen, turn off every selection and save. That clears it on your phone and on our server.
+You can empty your profile yourself: open it from the Home screen, turn off every selection and save. That clears it on your phone and on our server. It does not clear your activity record, which is deleted as described in "Activity counts", or sooner if you email us.
 
 To have the server record itself deleted, email hyhemant155@gmail.com and include your App ID. It is at the bottom of the profile screen (open it with the profile button on the Home screen), with a Copy button next to it. We use it to find your record and delete it, and we reply to confirm. The App ID is what links the app to your record on our server, so share it only with us. If you no longer have the app, tell us instead which conditions and allergies you selected and roughly when you set the app up; if we cannot single out your record from that, we will tell you.
 
